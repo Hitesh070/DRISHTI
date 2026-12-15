@@ -1,17 +1,17 @@
-# ISRO Orbit Watch (Orbit Guard)
+# DRISHTI — Dynamic Real-time ISRO Satellite & Horizon Telemetry Interface
 
 <p align="center">
-  <img src="frontend/public/icon.png" width="96" height="96" alt="ISRO Orbit Watch Logo" />
+  <img src="frontend/public/icon.png" width="96" height="96" alt="DRISHTI Logo" />
 </p>
 
 <p align="center">
-  <b>Real-Time 3D Space Situational Awareness, Conjunction Analysis &amp; Ephemeris Tracking for Indian Spacecraft</b><br>
-  <i>Interactive 3D Earth globe, Polar Sky Dome radar, Web Worker SGP4 propagation, multi-satellite Orbit Compare &amp; Close Approaches, and Vercel Serverless APIs.</i>
+  <b>Dynamic Real-time ISRO Satellite &amp; Horizon Telemetry Interface — 3D Space Situational Awareness, Conjunction Analysis &amp; Ephemeris Tracking</b><br>
+  <i>Interactive 3D Earth globe, Polar Sky Dome radar, Web Worker SGP4 propagation, multi-satellite Orbit Compare &amp; Close Approaches, `?sat=` deep-links, and Vercel Serverless APIs.</i>
 </p>
 
 <p align="center">
-  <a href="https://orbit-guard-tan.vercel.app">
-    <img src="https://img.shields.io/badge/Live_App-orbit--guard--tan.vercel.app-0070F3?style=for-the-badge&logo=vercel&logoColor=white" alt="Live App" />
+  <a href="https://drishti-isro.vercel.app">
+    <img src="https://img.shields.io/badge/Live_App-drishti--isro.vercel.app-0070F3?style=for-the-badge&logo=vercel&logoColor=white" alt="Live App" />
   </a>
   <img src="https://img.shields.io/badge/Desktop-Electron_45-47848F?style=for-the-badge&logo=electron&logoColor=white" alt="Electron 45" />
   <img src="https://img.shields.io/badge/Frontend-React_18_%7C_TypeScript_5.7-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React 18 TypeScript" />
@@ -58,7 +58,7 @@
 
 ## 1. Project Title & Overview
 
-**ISRO Orbit Watch (Orbit Guard)** (`v1.1.1+`) is a dual-target (Web + Windows Electron 45 desktop) Space Situational Awareness (SSA) platform built for tracking Indian spacecraft, deep-space missions, and orbital debris. Combining **Three.js r172**, **React 18**, **Web Worker SGP4 propagation (`sgp4Worker.ts`)**, and **stateless Vercel Serverless APIs (`api/`)**, it renders true-scale 3D orbital mechanics, topocentric Polar Sky Dome radar passes, and multi-satellite close-approach conjunction analytics.
+**DRISHTI** (*Dynamic Real-time ISRO Satellite & Horizon Telemetry Interface*, `v1.1.1+`) is a dual-target (Web + Windows Electron 45 desktop) Space Situational Awareness (SSA) platform built for tracking Indian spacecraft, deep-space missions, and orbital debris. Combining **Three.js r172**, **React 18**, **Web Worker SGP4 propagation (`sgp4Worker.ts`)**, and **stateless Vercel Serverless APIs (`api/`)**, it renders true-scale 3D orbital mechanics, topocentric Polar Sky Dome radar passes, `?sat=` direct satellite deep-links, and multi-satellite close-approach conjunction analytics.
 
 ---
 
@@ -94,13 +94,13 @@ ISRO Orbit Watch solves these limitations through:
   - 4K NASA Blue Marble day/night textures, volumetric cloud layer, ocean specular map, and starfield.
   - Real-time GMST Earth rotation, 10° ground footprint rings, 1-orbit forward ground tracks, and ISTRAC telemetry link beams.
 - **Polar Sky Dome Radar & Pass Predictor (`SkyDomeView.tsx`)**:
-  - Topocentric azimuth/elevation sky dome with station presets, hover readout pill, proximity-spaced labels, `Next Passes` table, and pass alerts.
+  - Topocentric azimuth/elevation sky dome with station presets, hover readout pill, decluttered GEO/proximity-spaced labels, `Next Passes` table, and pass alerts.
 - **Orbit Compare & Conjunction Analyzer (`RightHud.tsx`)**:
   - Track up to 3 spacecraft simultaneously with live 3D separation distance and collapsible `Close Approaches` screening.
 - **Smooth Time-Lapse Playback (`TimeBar.tsx`)**:
   - `requestAnimationFrame`-driven playback from real-time `1x` up to `10x–3600x` time-lapse.
-- **Dedicated Pages (`TopNav.tsx`, `pages/`)**:
-  - `/dashboard` (`DashboardPage`), `/sats` (`CatalogPage` with decayed-object badges), and `/recap` (`RecapPage` mission archive).
+- **Dedicated Pages & Deep-Links (`TopNav.tsx`, `pages/`)**:
+  - `/dashboard` (`DashboardPage`), `/sats` (`CatalogPage` with decayed-object badges), `/recap` (`RecapPage` mission archive), and `?sat=` shareable deep-links to focus specific spacecraft directly.
 - **Stateless Vercel Serverless APIs (`api/`)**:
   - `GET /api/health`, `GET /api/satellites`, and `GET /api/passes` with strict input validation and security headers (`vercel.json`).
 
@@ -260,8 +260,8 @@ ISRO-Orbit-Watch/
 
 ### 1. Clone the Repository
 ```powershell
-git clone https://github.com/Hitesh070/ISRO-Orbit-Watch.git
-cd ISRO-Orbit-Watch
+git clone https://github.com/Hitesh070/DRISHTI.git
+cd DRISHTI
 ```
 
 ### 2. Install Dependencies
@@ -284,7 +284,7 @@ npm run build:web
 ```powershell
 npm run dev:web
 ```
-Or open the live deployment at [orbit-guard-tan.vercel.app](https://orbit-guard-tan.vercel.app).
+Or open the live deployment at [drishti-isro.vercel.app](https://drishti-isro.vercel.app).
 
 ### Launch Electron Desktop App
 ```powershell
