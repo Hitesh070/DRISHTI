@@ -1,7 +1,7 @@
 # DRISHTI — Dynamic Real-time ISRO Satellite & Horizon Telemetry Interface
 
 <p align="center">
-  <img src="frontend/public/icon.png" width="96" height="96" alt="DRISHTI Logo" />
+  <img src="frontend/public/icon.png" width="128" height="128" alt="DRISHTI Logo" />
 </p>
 
 <p align="center">
