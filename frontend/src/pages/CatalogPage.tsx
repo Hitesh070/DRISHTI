@@ -133,6 +133,7 @@ export default function CatalogPage({ objects, onOpenIn3D }: Props) {
             <tr>
               <th><button onClick={() => toggleSort('noradId')}>NORAD <ArrowUpDown size={11} /></button></th>
               <th><button onClick={() => toggleSort('name')}>Name <ArrowUpDown size={11} /></button></th>
+              <th>3D</th>
               <th>Type</th>
               <th>Purpose</th>
               <th>Orbit</th>
@@ -141,7 +142,6 @@ export default function CatalogPage({ objects, onOpenIn3D }: Props) {
               <th><button onClick={() => toggleSort('inclinationDeg')}>Inc ° <ArrowUpDown size={11} /></button></th>
               <th><button onClick={() => toggleSort('launchDate')}>Launched <ArrowUpDown size={11} /></button></th>
               <th>Status</th>
-              <th>3D</th>
             </tr>
           </thead>
           <tbody>
@@ -149,19 +149,19 @@ export default function CatalogPage({ objects, onOpenIn3D }: Props) {
               <tr key={o.id}>
                 <td>{o.noradId ?? o.cosparId ?? '—'}</td>
                 <td><strong>{o.name}</strong></td>
-                <td>{o.objectType}</td>
-                <td>{o.purpose}</td>
-                <td>{o.orbitClass}</td>
-                <td>{o.rocket}</td>
-                <td>{o.massKg ? `${o.massKg.toLocaleString()} kg` : '—'}</td>
-                <td>{o.inclinationDeg != null ? `${o.inclinationDeg.toFixed(1)}°` : '—'}</td>
-                <td>{o.launchDate ?? '—'}</td>
-                <td className={o.inOrbit ? 'status-good' : 'status-dim'}>{o.status}</td>
                 <td>
                   {o.inOrbit && o.noradId ? (
                     <button className="mini-action" onClick={() => onOpenIn3D(o.noradId!)}><Orbit size={12} /> View</button>
                   ) : '—'}
                 </td>
+                <td>{o.objectType}</td>
+                <td className="td-clip">{o.purpose}</td>
+                <td>{o.orbitClass}</td>
+                <td className="td-clip">{o.rocket}</td>
+                <td>{o.massKg ? `${o.massKg.toLocaleString()} kg` : '—'}</td>
+                <td>{o.inclinationDeg != null ? `${o.inclinationDeg.toFixed(1)}°` : '—'}</td>
+                <td>{o.launchDate ?? '—'}</td>
+                <td className={o.inOrbit ? 'status-good' : 'status-dim'}>{o.status}</td>
               </tr>
             ))}
           </tbody>

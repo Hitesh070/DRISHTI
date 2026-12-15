@@ -76,8 +76,8 @@ export default function SkyDomeView({
       const isSel = item.obj.noradId === selectedNoradId;
       const isHov = item.obj.id === hoveredId;
       let showLabel = isSel || isHov;
-      if (!showLabel && item.elevationDeg >= 20 && placedLabels.length < 6) {
-        const tooClose = placedLabels.some((p) => Math.hypot(p.x - pt.x, p.y - pt.y) < 42);
+      if (!showLabel && item.obj.orbitClass !== 'GEO' && item.elevationDeg >= 18 && placedLabels.length < 5) {
+        const tooClose = placedLabels.some((p) => Math.hypot(p.x - pt.x, p.y - pt.y) < 48);
         if (!tooClose) showLabel = true;
       }
       if (showLabel) placedLabels.push(pt);

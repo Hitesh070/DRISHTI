@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpRight, Bell, BellRing, ChevronDown, ChevronUp, Crosshair, GitCompareArrows, History, LocateFixed, Search, Sparkles, Star, X } from 'lucide-react';
+import { ArrowUpRight, Bell, BellRing, Check, ChevronDown, ChevronUp, Crosshair, GitCompareArrows, History, LocateFixed, Search, Share2, Sparkles, Star, X } from 'lucide-react';
 import { detectCurrentLocation, INDIA_GROUND_STATIONS, pickMilestoneForDate, pickSatelliteOfTheDay } from '../isroData';
 import { missionProfile } from '../missionProfiles';
 import { computeDistanceKm, computeFootprintRadiusKm, type ConjunctionPair, type PassPrediction } from '../orbit';
@@ -61,6 +61,16 @@ export default function LeftHud({
   const [closeOpen, setCloseOpen] = useState(false);
   const [mobileHudOpen, setMobileHudOpen] = useState(true);
   const [geoStatus, setGeoStatus] = useState<string | null>(null);
+  const [copiedLink, setCopiedLink] = useState(false);
+
+  const copySatLink = () => {
+    if (!selectedObj?.noradId) return;
+    const url = `${window.location.origin}/?sat=${selectedObj.noradId}`;
+    void navigator.clipboard?.writeText(url).then(() => {
+      setCopiedLink(true);
+      window.setTimeout(() => setCopiedLink(false), 1800);
+    });
+  };
 
   const searchMatches = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -190,6 +200,13 @@ export default function LeftHud({
             <div className="inspector-actions">
               {selectedObj.noradId && (
                 <>
+                  <button
+                    onClick={copySatLink}
+                    title={copiedLink ? 'Link copied!' : 'Copy shareable satellite link'}
+                    className={copiedLink ? 'compare-on' : ''}
+                  >
+                    {copiedLink ? <Check size={14} /> : <Share2 size={14} />}
+                  </button>
                   <button
                     onClick={() => onTogglePassAlert(selectedObj.noradId!)}
                     title={isAlertOn ? 'Disable pass alert' : 'Notify on next pass'}
