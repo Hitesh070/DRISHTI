@@ -58,6 +58,8 @@ export default function LeftHud({
   simTime,
 }: Props) {
   const [aboveOpen, setAboveOpen] = useState(false);
+  const [closeOpen, setCloseOpen] = useState(false);
+  const [mobileHudOpen, setMobileHudOpen] = useState(true);
   const [geoStatus, setGeoStatus] = useState<string | null>(null);
 
   const searchMatches = useMemo(() => {
@@ -88,7 +90,7 @@ export default function LeftHud({
   const isAlertOn = selectedObj?.noradId ? alertNoradIds.has(selectedObj.noradId) : false;
 
   return (
-    <aside className="left-hud">
+    <aside className={`left-hud ${mobileHudOpen ? '' : 'mobile-collapsed'}`}>
       <div className="hud-card search-card">
         <div className="search-input-wrap">
           <Search size={14} />
@@ -99,6 +101,15 @@ export default function LeftHud({
             aria-label="Search Indian satellites"
           />
           {query && <button className="icon-clear" onClick={() => onQueryChange('')}><X size={13} /></button>}
+          <button
+            className="mobile-hud-toggle"
+            onClick={() => setMobileHudOpen((v) => !v)}
+            aria-expanded={mobileHudOpen}
+            aria-label="Toggle HUD panels"
+            title={mobileHudOpen ? 'Collapse panels' : 'Expand panels'}
+          >
+            {mobileHudOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+          </button>
         </div>
 
         {searchMatches.length > 0 && (
@@ -277,24 +288,29 @@ export default function LeftHud({
 
       {closeApproaches.length > 0 && (
         <div className="hud-card conjunction-card">
-          <div className="compare-head">
-            <span><Sparkles size={13} className="amber-icon" /> Close Approaches (&lt;500 km)</span>
-          </div>
-          <div className="compare-grid">
-            {closeApproaches.map((pair) => (
-              <button
-                key={`${pair.objA.id}-${pair.objB.id}`}
-                className="compare-item"
-                onClick={() => {
-                  if (pair.objA.noradId && pair.objB.noradId) onComparePair(pair.objA.noradId, pair.objB.noradId);
-                }}
-                title="Click to compare this pair"
-              >
-                <strong>{pair.objA.name} ↔ {pair.objB.name}</strong>
-                <small>{pair.distanceKm.toFixed(1)} km separation</small>
-              </button>
-            ))}
-          </div>
+          <button className="stack-row clickable" style={{ padding: 0 }} onClick={() => setCloseOpen((v) => !v)}>
+            <Sparkles size={13} className="amber-icon" />
+            <span>Close Approaches (&lt;500 km)</span>
+            <span className="pill-count">{closeApproaches.length}</span>
+            {closeOpen ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+          </button>
+          {closeOpen && (
+            <div className="compare-grid">
+              {closeApproaches.map((pair) => (
+                <button
+                  key={`${pair.objA.id}-${pair.objB.id}`}
+                  className="compare-item"
+                  onClick={() => {
+                    if (pair.objA.noradId && pair.objB.noradId) onComparePair(pair.objA.noradId, pair.objB.noradId);
+                  }}
+                  title="Click to compare this pair"
+                >
+                  <strong>{pair.objA.name} ↔ {pair.objB.name}</strong>
+                  <small>{pair.distanceKm.toFixed(1)} km separation</small>
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       )}
 
