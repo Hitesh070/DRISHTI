@@ -6,7 +6,7 @@
 
 <p align="center">
   <b>Dynamic Real-time ISRO Satellite &amp; Horizon Telemetry Interface — 3D Space Situational Awareness, Conjunction Analysis &amp; Ephemeris Tracking</b><br>
-  <i>Interactive 3D Earth globe, Polar Sky Dome radar, Web Worker SGP4 propagation, multi-satellite Orbit Compare &amp; Close Approaches, `?sat=` deep-links, and Vercel Serverless APIs.</i>
+  <i>Interactive 3D Earth globe, Polar Sky Dome radar, Web Worker SGP4 propagation, multi-satellite Orbit Compare &amp; Close Approaches, <code>?sat=</code> deep-links, and Vercel Serverless APIs.</i>
 </p>
 
 <p align="center">
