@@ -85,7 +85,7 @@ export default function RecapPage({ recap, objects, onOpenIn3D }: Props) {
                     <strong>{item.name}</strong>
                     <small>Decayed {item.decayDate ?? '—'} · Launched {item.launchDate ?? '—'} · {item.rocket}</small>
                   </div>
-                  <span className="status-badge">{item.status}</span>
+                  <span className="status-badge">{item.decayDate ? 'Decayed' : item.status}</span>
                 </div>
               ))
             )}
