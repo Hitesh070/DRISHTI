@@ -22,7 +22,7 @@ export default function TopNav({ route, subView, meta, onNavigate, onSubViewChan
       <div className="topnav-row">
         <button className="brand-btn" onClick={() => { onNavigate('/'); onSubViewChange('earth'); }} title="Dynamic Real-time ISRO Satellite & Horizon Telemetry Interface">
           <span className="brand-icon"><Orbit size={16} /></span>
-          <span className="brand-title"><b>DRISHTI</b> <small className="brand-sub">ISRO Satellite &amp; Horizon Telemetry</small></span>
+          <span className="brand-title"><b>DRISHTI</b></span>
         </button>
 
         <nav className="topnav-links" aria-label="Primary pages">
