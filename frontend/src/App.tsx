@@ -25,6 +25,17 @@ function resolveInitialRoute(): AppRoute {
   return '/';
 }
 
+function resolveInitialNorad(): number | null {
+  try {
+    const raw = new URLSearchParams(window.location.search).get('sat');
+    if (!raw) return null;
+    const n = Number(raw);
+    return Number.isInteger(n) && n > 0 ? n : null;
+  } catch {
+    return null;
+  }
+}
+
 function inferVehicleFamily(obj: IsroObject): string {
   if (obj.vehicleFamily && obj.vehicleFamily !== 'Other') return obj.vehicleFamily;
   const n = obj.name.toUpperCase();
@@ -39,8 +50,11 @@ function inferVehicleFamily(obj: IsroObject): string {
 function enrichObject(obj: IsroObject): IsroObject {
   const apsis = (obj.perigeeKm == null || obj.apogeeKm == null) ? computeApsisFromOmm(obj.omm) : null;
   const vehicleFamily = inferVehicleFamily(obj);
+  const decayed = Boolean(obj.decayDate);
   return {
     ...obj,
+    inOrbit: decayed ? false : obj.inOrbit,
+    status: decayed ? 'Decayed' : obj.status,
     vehicleFamily,
     perigeeKm: obj.perigeeKm ?? (apsis ? Math.round(apsis.perigeeKm) : null),
     apogeeKm: obj.apogeeKm ?? (apsis ? Math.round(apsis.apogeeKm) : null),
@@ -72,7 +86,7 @@ export default function App() {
   const [recap, setRecap] = useState<IsroRecap | null>(null);
 
   const [query, setQuery] = useState('');
-  const [selectedNoradId, setSelectedNoradId] = useState<number | null>(null);
+  const [selectedNoradId, setSelectedNoradId] = useState<number | null>(() => resolveInitialNorad());
   const [favorites, setFavorites] = useState<Set<string>>(() => {
     try {
       const saved = localStorage.getItem('isro-favorites-v1');
@@ -126,10 +140,25 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const onPop = () => setRoute(resolveInitialRoute());
+    const onPop = () => {
+      setRoute(resolveInitialRoute());
+      setSelectedNoradId(resolveInitialNorad());
+    };
     window.addEventListener('popstate', onPop);
     return () => window.removeEventListener('popstate', onPop);
   }, []);
+
+  useEffect(() => {
+    if (!window.location.protocol.startsWith('http') || route !== '/') return;
+    const url = new URL(window.location.href);
+    if (selectedNoradId) url.searchParams.set('sat', String(selectedNoradId));
+    else url.searchParams.delete('sat');
+    const nextSearch = url.searchParams.toString();
+    const nextUrl = `${url.pathname}${nextSearch ? `?${nextSearch}` : ''}`;
+    if (`${window.location.pathname}${window.location.search}` !== nextUrl) {
+      window.history.replaceState({}, '', nextUrl);
+    }
+  }, [selectedNoradId, route]);
 
   useEffect(() => {
     let active = true;
