@@ -17,7 +17,7 @@ import type {
 } from './types';
 
 const BUNDLED_ROOT = 'data';
-const PUBLIC_ROOT = 'https://raw.githubusercontent.com/Hitesh070/ISRO-Orbit-Watch/beta/frontend/public/data';
+const PUBLIC_ROOT = 'https://raw.githubusercontent.com/Hitesh070/DRISHTI/main/frontend/public/data';
 
 function resolveInitialRoute(): AppRoute {
   const path = window.location.pathname;
